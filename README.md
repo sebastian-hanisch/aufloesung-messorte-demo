@@ -1,5 +1,7 @@
 # Auflösung und Messorte: Wo soll man messen? – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-aufloesung-messplan-demo.streamlit.app/)**
+
 Elftes Stück der Linie **Inverse Probleme und Regularisierung** in der „Konzepte“-Reihe im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net) (Operations Research und Machine Learning). Es baut auf [ensemble-kalman-inversion-demo](https://github.com/sebastian-hanisch/ensemble-kalman-inversion-demo), [posterior-sampling-demo](https://github.com/sebastian-hanisch/posterior-sampling-demo), [bayes-map-demo](https://github.com/sebastian-hanisch/bayes-map-demo), [tsvd-demo](https://github.com/sebastian-hanisch/tsvd-demo) und [schlecht-gestellt-demo](https://github.com/sebastian-hanisch/schlecht-gestellt-demo) auf und nutzt dieselbe Welt: ein Phantom aus zwei Hügeln und einem Kasten, gemessen mit einer Gauß-Unschärfe und weißem Rauschen. Die Wahrheit ist bekannt, weil das Phantom selbst die Wahrheit ist; sie dient hier nur als Maßstab.
 
 ## Kernfrage
