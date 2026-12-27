@@ -242,7 +242,7 @@ st.dataframe([{"Rauschen": noise_label(r["noise"]), "m": r["m"], "Teilmengen": f
                "Greedy-D (Abstand)": de(r["greedy_d"] - r["opt_d"], 2)} for r in res3["rows"]], hide_index=True, width="stretch", height=420)
 st.dataframe([{"m": r["m"], "Greedy": de(r["greedy"], 3), "Austausch aus Greedy": de(r["exchange_greedy"], 3), "gleichmäßig": de(r["equi"], 3), "Austausch aus gleichmäßig": de(r["exchange_equi"], 3)}
               for r in res3["wide"]], hide_index=True, width="stretch")
-st.caption("Greedy ist beim A-Kriterium kein gutes Verfahren: Es liegt um mehrere Prozent über dem Optimum, ab sechs Orten über dem gleichmäßigen Entwurf. Das Austausch-Verfahren findet in allen Fällen das Optimum; "
+st.caption("Greedy ist beim A-Kriterium kein gutes Verfahren: Es liegt um mehrere Prozent über dem Optimum, ab fünf Orten über dem gleichmäßigen Entwurf. Das Austausch-Verfahren findet in allen Fällen das Optimum; "
            "bei allen 48 Kandidaten erreichen Greedy- und gleichmäßiger Start denselben Wert (unten). Die Optima hängen kaum vom Rauschen ab: bei wenigen Messorten ist der Posterior vor allem Prior.")
 
 st.subheader("🔬 Experiment 4: Optimal im Modell, nicht in der Welt")
@@ -263,7 +263,7 @@ st.dataframe([{"Frage": "Rangkorrelation Kriterium gegen Fehler, Phantom (A / D)
               {"Frage": "Fehler beim Phantom: A-Optimum / D-Optimum / gleichmäßig", "Wert": f"{err_pct(res4['a_opt_err'])} / {err_pct(res4['d_opt_err'])} / {err_pct(res4['equi_err'])}"},
               {"Frage": "Fehler beim Phantom: bester Entwurf / Median / schlechtester", "Wert": f"{err_pct(res4['best_err'])} / {err_pct(res4['median_err'])} / {err_pct(res4['worst_err'])}"},
               {"Frage": "Bester Entwurf beim Phantom", "Wert": sites_text(res4["best"])}], hide_index=True, width="stretch")
-st.caption("Bei Prior-Ziehungen ist der mittlere Fehler gleich tr Γ (Orakel) und das Kriterium sortiert die Entwürfe fast richtig. Das Phantom ist keine Prior-Ziehung: dort sagt das Kriterium über die Güte eines Entwurfs "
+st.caption("Bei Prior-Ziehungen ist der mittlere Fehler gleich tr Γ (Orakel) und das Kriterium sortiert die Entwürfe fast richtig (dass die Rangkorrelation hier unter 1 liegt, kommt aus den nur 40 Ziehungen: mit 1.000 wäre sie 0,99). Das Phantom ist keine Prior-Ziehung: dort sagt das Kriterium über die Güte eines Entwurfs "
            "so gut wie nichts, und ein Entwurf nahe den Hügeln und dem Kasten schneidet viel besser ab. Optimal im Modell heißt optimal im Mittel über die Wahrheiten, die das Modell für möglich hält.")
 
 st.markdown("---")
@@ -282,7 +282,7 @@ st.markdown(
 | **Punktproben mit gleichem unabhängigem Rauschen** | Mittelnde Messfenster, korreliertes Rauschen und Kosten je Messort sind nicht modelliert. | – |
 | **Ein Prior, ein Operator** | Exponentieller Prior (ℓ = 0,12), Gauß-Unschärfe der Breite w, eine Dimension; die Zahlen gelten für dieses Beispiel. | – |
 | **Alle Messorte vorab** | Sequentielle Planung (nach der ersten Messung neu entscheiden) ist nicht gebaut. | – |
-| **Brute Force ist klein** | Das Orakel gilt für höchstens 20.000 Teilmengen (16 Kandidaten, bis m = 8); darüber ist die Referenz das Austausch-Verfahren. | – |
+| **Brute Force ist klein** | Das Orakel gilt für höchstens 20.000 Teilmengen (bei 16 Kandidaten für jede Zahl m, bei mehr Kandidaten je nach m); darüber ist die Referenz das Austausch-Verfahren. | – |
 """.replace("12,870", "12.870")
 )
 
@@ -303,11 +303,11 @@ Die Spur von $R$ ist $\sum_i \lambda_i/(1+\lambda_i)$ mit den Eigenwerten $\lamb
 **Nullraum.** Bei $m < n$ Messorten hat $A_S$ den Nullraum der Dimension $n - m$; dort bleibt der Posterior gleich dem Prior.
 
 **Optimalität.** *A-optimal:* minimiere $\operatorname{tr}\Gamma_S$; *D-optimal:* minimiere $\log\det\Gamma_S$. Bei einer Prior-Ziehung als Wahrheit ist der mittlere quadratische Fehler des Posterior-Mittels gleich $\operatorname{tr}\Gamma_S$.
-*Greedy:* füge je Schritt den Ort mit dem kleinsten Kriterium hinzu. *Austausch (Fedorov):* tausche einen Ort gegen einen anderen, wenn das Kriterium fällt, bis kein Tausch hilft.
+*Greedy:* füge je Schritt den Ort mit dem kleinsten Kriterium hinzu. *Austausch (in Anlehnung an Fedorov 1972):* tausche einen Ort gegen einen anderen, wenn das Kriterium fällt, bis kein Tausch hilft; jeder verbessernde Tausch wird sofort übernommen, ohne Neustarts.
 
-**Literatur.** Das Beispiel ist erfunden; die Versuchsplanung für inverse Probleme ist bei A. Alexanderian (Übersicht, arXiv 2005.12998) dargestellt, die Auflösung und Mittelungskerne bei G. Backus und F. Gilbert (1968), die Greedy-Garantie für submodulare
-Funktionen bei G. L. Nemhauser, L. A. Wolsey und M. L. Fisher (1978), die Kriterien bei F. Pukelsheim (2006), das Austausch-Verfahren bei V. V. Fedorov (1972) (alles aus dem Gedächtnis, nicht geprüft; die Zahlen hier sind gemessen,
-nicht der Literatur entnommen).
+**Literatur.** Das Beispiel ist erfunden, die Zahlen hier sind gemessen, nicht der Literatur entnommen. Gelesen (in Auszügen): A- und D-optimaler Entwurf und das Greedy-Vorgehen für inverse Probleme bei A. Alexanderian (Übersicht, arXiv 2005.12998, die Abschnitte zu den Kriterien und zum Greedy-Vorgehen);
+die Greedy-Garantie von 1 − 1/e für monotone submodulare Funktionen (Nemhauser, Wolsey und Fisher 1978) nach Theorem 4 bei Krause, Singh und Guestrin (JMLR 2008); dass das Bayessche A-Kriterium im Allgemeinen nicht submodular ist, nach Bian u. a. (ICML 2017, der Abschnitt zur Versuchsplanung);
+das Austausch-Verfahren von Fedorov nach der Dokumentation des R-Pakets AlgDesign (Wheeler). Nicht gelesen: G. Backus und F. Gilbert (1968, Auflösung und Mittelungskerne), F. Pukelsheim (2006) und die Originale von Nemhauser u. a. und Fedorov.
         """
     )
 

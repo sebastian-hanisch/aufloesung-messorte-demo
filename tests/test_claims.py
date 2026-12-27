@@ -119,3 +119,23 @@ def test_prior_phantom_numbers(prior):
     assert all(0.97 < o["mse"] / o["trace"] < 1.03 for o in oracle.values()) and oracle["A-Optimum"]["trace"] == pytest.approx(4.566, abs=0.002) and oracle["schlechtester"]["trace"] == pytest.approx(8.00, abs=0.02)
     text = ev.verdict_prior(prior)[1]
     assert "Verhältnis 1,00 beim A-Optimum" in text and "Rangkorrelation" in text and "Beim Phantom ist die Rangkorrelation 0,05" in text and "mit 58,8 % Fehler" in text and "40,5 %" in text
+
+
+def test_a_und_d_optimum_unterscheiden_sich_nur_bei_wenigen_messorten(design):
+    rows = {r["m"]: r for r in design["rows"] if r["noise"] == 1e-2}
+    spiegel = lambda sites: sorted(C.DEFAULT_N - 1 - i for i in sites)
+    for mm in (2, 3, 4):
+        a, d = sorted(rows[mm]["opt_a_sites"]), sorted(rows[mm]["opt_d_sites"])
+        assert d != a and d != spiegel(a), mm
+    for mm in (5, 6, 8):
+        a, d = sorted(rows[mm]["opt_a_sites"]), sorted(rows[mm]["opt_d_sites"])
+        assert d == a or d == spiegel(a), mm
+    assert sorted(rows[3]["opt_a_sites"]) == [7, 22, 37] and sorted(rows[3]["opt_d_sites"]) == [4, 22, 43]
+    assert rows[5]["greedy_a"] > rows[5]["equi_a"] and rows[4]["greedy_a"] < rows[4]["equi_a"]
+
+
+def test_rangkorrelation_bei_mehr_prior_ziehungen(monkeypatch):
+    monkeypatch.setattr(C, "PRIOR_REPS", 1000)
+    res = ev.prior_phantom_experiment()
+    assert res["spearman_prior_a"] == pytest.approx(0.987, abs=0.004) and res["rank_a_prior"] == 5
+    assert sorted(res["d_opt"]) == sorted(C.DEFAULT_N - 1 - i for i in res["a_opt"])

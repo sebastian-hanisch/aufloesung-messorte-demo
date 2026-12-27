@@ -111,7 +111,7 @@ def greedy(design: Design, cand: list, m: int, crit: str) -> list:
 
 
 def exchange(design: Design, cand: list, start: list, crit: str):
-    """Austausch (Fedorov): jeweils einen Ort gegen einen noch nicht gewählten Kandidaten tauschen, wenn das Kriterium um mehr als EXCHANGE_TOL (relativ) fällt, bis kein Tausch hilft.
+    """Austausch (in Anlehnung an Fedorov 1972): jeweils einen Ort gegen einen noch nicht gewählten Kandidaten tauschen, wenn das Kriterium um mehr als EXCHANGE_TOL (relativ) fällt, bis kein Tausch hilft.
     Gibt (sortierte Orte, Wert, Zahl der Tausche) zurück."""
     cur = list(start)
     best = design.value(cur, crit)
